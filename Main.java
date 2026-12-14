@@ -1,13 +1,17 @@
 import java.util.Scanner;
 
 public class Main {
-    public static void main (String[] args) {
+    public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
-        FileManager = filemanager = new FileManager();
+        FileManager fileManager = new FileManager();
 
         System.out.print("AI Writing Pattern Detector\n");
         System.out.print("Enter text file name: ");
+        if (!scanner.hasNextLine()) {
+            scanner.close();
+            return;
+        }
         String fileName = scanner.nextLine();
 
         if (!fileManager.readFile(fileName)) {
@@ -15,22 +19,35 @@ public class Main {
             return;
         }
 
-        int choice = 0;
-        while (choice !=8) {
+        fileManager.splitSentences();
+        WordAnalyzer wordAnalyzer = new WordAnalyzer(fileManager.getSentences());
+        PatternDetector patternDetector = new PatternDetector(fileManager.getText());
+        ReportGenerator reportGenerator = new ReportGenerator(wordAnalyzer, patternDetector);
 
-            System.out.print("MAIN MENU");
-            System.out.print("1. Count total words");
-            System.out.print("2. Count unique words");
-            System.out.print("3. Display most frequent words");
-            System.out.print("4. Search for a word");
-            System.out.print("5. Display sentence statistics");
-            System.out.print("6. Detect AI patterns and repeated phrases");
-            System.out.print("7. Display final report");
-            System.out.print("8. Exit");
+        int choice = 0;
+        while (choice != 8) {
+
+            System.out.println("\nMAIN MENU");
+            System.out.println("1. Count total words");
+            System.out.println("2. Count unique words");
+            System.out.println("3. Display most frequent words");
+            System.out.println("4. Search for a word");
+            System.out.println("5. Display sentence statistics");
+            System.out.println("6. Detect AI patterns and repeated phrases");
+            System.out.println("7. Display final report");
+            System.out.println("8. Exit");
 
             System.out.print("Enter your choice: ");
-            choice = scenner.nextInt();
-            scanner.nextLine();
+            if (!scanner.hasNextLine()) {
+                break;
+            }
+
+            try {
+                choice = Integer.parseInt(scanner.nextLine().trim());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid choice. Try again.");
+                continue;
+            }
 
             if (choice == 1) {
                 System.out.println("Total words: " + wordAnalyzer.countWords());
@@ -43,6 +60,9 @@ public class Main {
 
             } else if (choice == 4) {
                 System.out.print("Enter a word to search: ");
+                if (!scanner.hasNextLine()) {
+                    break;
+                }
                 String word = scanner.nextLine();
 
                 System.out.println("Occurrences: " + wordAnalyzer.searchWord(word));
@@ -68,7 +88,5 @@ public class Main {
         }
 
         scanner.close();
-        }
-
     }
 }
