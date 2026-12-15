@@ -30,6 +30,7 @@ public class Main {
         System.out.print("Enter text file name: ");
 
         scanner.hasNextLine();
+
         String fileName = scanner.nextLine();
 
         fileManager.readFile(fileName);
