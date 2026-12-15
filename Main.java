@@ -29,16 +29,10 @@ public class Main {
         System.out.print("AI Writing Pattern Detector\n");
         System.out.print("Enter text file name: ");
 
-        if (!scanner.hasNextLine()) {
-            scanner.close();
-            return;
-        }
+        scanner.hasNextLine();
         String fileName = scanner.nextLine();
 
-        if (!fileManager.readFile(fileName)) {
-            scanner.close();
-            return;
-        }
+        fileManager.readFile(fileName);
 
         fileManager.splitSentences();
         WordAnalyzer wordAnalyzer = new WordAnalyzer(fileManager.getSentences());
@@ -65,7 +59,6 @@ public class Main {
                 choice = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid choice. Try again.");
-                continue;
             }
 
             if (choice == 1) {
