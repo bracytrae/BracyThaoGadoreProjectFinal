@@ -1,3 +1,24 @@
+package src;
+/*
+ * I certify that this disclosure about my submitted Java code is accurate.
+ * Signed: Temesgen Gadore
+ * Date: 12/14/2026
+ */
+/**
+ * @author Temesgen Gadore
+ * Date: 12/14/2026
+ * Class: CSS405
+ * Assignment: Group Project - AI Writing Pattern Detector
+ * File Name: ReportGenerator.java
+ * Description: Combines the word and sentence statistics from WordAnalyzer with the
+ * results from PatternDetector. It displays a final report with counts,
+ * frequent words, and repeated writing patterns.
+ *
+ * References:
+ * CSS 405 textbook (zyBooks): https://learn.zybooks.com/
+ * CSS 405 course notes (MyCourses): https://mycourses.csp.edu/d2l/home/49303
+ */
+
 import java.util.ArrayList;
 import java.util.HashMap;
 

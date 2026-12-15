@@ -1,3 +1,24 @@
+package src;
+/*
+I certify that the Java code I am submitting is all my own work.
+None of the code is copied from any source or any person.
+I did not use AI to generate the code for my program.
+Date: 12/15/2026
+
+*/
+
+/*
+author Nou Chai Thao
+Date: 12/15/2026
+Class: CSS405
+Assignment: Final Project - AI Pattern Detector
+
+Description:
+The Main Class displays a menu, handles user input, loads the file,
+and initializes the other classes.
+
+ */
+
 import java.util.Scanner;
 
 public class Main {
@@ -8,20 +29,14 @@ public class Main {
 
         System.out.print("AI Writing Pattern Detector\n");
         System.out.print("Enter text file name: ");
-        if (!scanner.hasNextLine()) {
-            scanner.close();
-            return;
-        }
+
+        scanner.hasNextLine();
+
         String fileName = scanner.nextLine();
 
-        if (!fileManager.readFile(fileName)) {
-            scanner.close();
-            return;
-        }
-
+        fileManager.readFile(fileName);
 
         fileManager.splitSentences();
-
         WordAnalyzer wordAnalyzer = new WordAnalyzer(fileManager.getSentences());
         PatternDetector patternDetector = new PatternDetector(fileManager.getText());
         ReportGenerator reportGenerator = new ReportGenerator(wordAnalyzer, patternDetector);
@@ -40,15 +55,12 @@ public class Main {
             System.out.println("8. Exit");
 
             System.out.print("Enter your choice: ");
-            if (!scanner.hasNextLine()) {
-                break;
-            }
+            scanner.hasNextLine();
 
             try {
                 choice = Integer.parseInt(scanner.nextLine().trim());
             } catch (NumberFormatException e) {
                 System.out.println("Invalid choice. Try again.");
-                continue;
             }
 
             if (choice == 1) {
@@ -62,9 +74,7 @@ public class Main {
 
             } else if (choice == 4) {
                 System.out.print("Enter a word to search: ");
-                if (!scanner.hasNextLine()) {
-                    break;
-                }
+                
                 String word = scanner.nextLine();
 
                 System.out.println("Occurrences: " + wordAnalyzer.searchWord(word));
@@ -92,4 +102,3 @@ public class Main {
         scanner.close();
     }
 }
-

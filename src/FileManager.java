@@ -1,3 +1,28 @@
+package src;
+/*
+I certify that the Java code I am submitting is all my own work.
+None of the code is copied from any source or any person.
+I did not use AI to generate the code for my program.
+Date: 12/15/2026
+
+*/
+
+/*
+author Nou Chai Thao
+Date: 12/15/2026
+Class: CSS405
+Assignment: Final Project - AI Pattern Detector
+
+Description:
+The FileManager class is responsible for reading and processing the
+text file. It stores the file contents as a String and
+separates the text into individual sentences. The sentences are stored
+in a queue to maintain their original order. It also handles
+file-not-found errors and provides methods for other classes to access
+the complete text and sentence queue for further analysis.
+
+ */
+
 import java.io.File;
 import java.io.FileNotFoundException;
 import java.util.Scanner;

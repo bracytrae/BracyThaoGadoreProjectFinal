@@ -1,3 +1,34 @@
+package src;
+/* 
+* I certify that the Java code I am submitting is all my own work. 
+* None of the code is copied from any source or any person.  
+* I did not use AI to generate the code for my program. 
+* Signed: Trae Bracy
+* Date: 09/08/2026 
+*/ 
+
+/*
+* @author Trae Bracy 
+*
+* Date: 09/08/2026 
+*
+* Class: CSS405 
+*
+* Assignment: Group Project  
+*
+* File Name: WordAnalyzer.java 
+*
+* Description: The WordAnalyzer class analyzes the sentences from a text file that FileManager passes in through a queue. 
+* The constructor goes through each sentence, converts it to lowercase, replaces punctuation and other characters outside a–z and 0–9 with spaces, 
+* and splits the sentence into individual words. It counts every word occurrence and uses a HashMap to track how many times each distinct word appears. 
+* The class provides methods to get the total word count, unique word count, sentence count, and average number of words per sentence. 
+* It also lets the user look up a single word and displays up to ten of the most frequent words, breaking ties alphabetically.
+* 
+* 
+* CSS 405 textbook (zyBooks): https://learn.zybooks.com/
+* CSS 405 course notes (MyCourses): https://mycourses.csp.edu/d2l/home/49303
+*/
+
 import java.util.ArrayList; // imports the ArrayList Data Structure.
 import java.util.HashMap;   // imports the HashMap Data Structure.
 import java.util.Queue;     // imports the Queue Data Structure.

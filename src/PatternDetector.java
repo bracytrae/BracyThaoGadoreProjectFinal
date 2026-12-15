@@ -1,3 +1,24 @@
+package src;
+/*
+ * I certify that this disclosure about my submitted Java code is accurate.
+ * Signed: Temesgen Gadore
+ * Date: 12/14/2026
+ */
+/**
+ * @author Temesgen Gadore
+ * Date: 12/14/2026
+ * Class: CSS405
+ * Assignment: Group Project - AI Writing Pattern Detector
+ * File Name: PatternDetector.java
+ * Description: Checks the text for selected AI-associated writing phrases and counts each
+ * match. It also finds repeated two-word and three-word phrases using
+ * an ArrayList and HashMaps.
+ *
+ * References:
+ * CSS 405 textbook (zyBooks): https://learn.zybooks.com/
+ * CSS 405 course notes (MyCourses): https://mycourses.csp.edu/d2l/home/49303
+ */
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
