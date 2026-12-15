@@ -19,7 +19,9 @@ public class Main {
             return;
         }
 
+
         fileManager.splitSentences();
+
         WordAnalyzer wordAnalyzer = new WordAnalyzer(fileManager.getSentences());
         PatternDetector patternDetector = new PatternDetector(fileManager.getText());
         ReportGenerator reportGenerator = new ReportGenerator(wordAnalyzer, patternDetector);
@@ -90,3 +92,4 @@ public class Main {
         scanner.close();
     }
 }
+
